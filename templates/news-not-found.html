@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Новость не найдена - QAZNEWS{% endblock %}
+
+{% block content %}
+<section class="main-block">
+    <div class="container-fluid">
+        <div class="news-block">
+            <h4>Новость не найдена</h4>
+            <p>К сожалению, запрошенная новость отсутствует.</p>
+            <p><a href="{% url 'news:all_news' %}" class="uppercase">Все новости</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ news.title }} - QAZNEWS{% endblock %}
+
+{% block content %}
+    <section class="main-block">
+        <div class="container-fluid">
+            <div class="news-block">
+                <h4>{{ news.title }}</h4>
+                <p class="mb-15">{{ news.created_at|date:"d.m.Y" }}</p>
+                <img src="{{ news.image_or_placeholder }}" class="rounded-img" alt="">
+                <p class="mb-15">{{ news.content }}</p>
+                <a href="{% url 'news:news_by_category' news.category.id %}">#{{ news.category.name }}</a>
+            </div>
+
+            <aside class="adv-block">
+                <h3>Related News</h3>
+                {% for article in related_news %}
+                    <div class="adv-block-data">
+                        <div class="adv-block__content">
+                            <a href="{% url 'news:read_news' article.id %}">
+                                <strong>{{ article.title|truncatewords:3 }}</strong><br>
+                                <small>{{ article.created_at|date:"d.m.Y" }}</small>
+                            </a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No related news.</p>
+                {% endfor %}
+            </aside>
+        </div>
+    </section>
+{% endblock %}

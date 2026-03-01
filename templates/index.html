@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Home - QAZNEWS
+{% endblock %}
+
+{% block content %}
+  <section class="hot-news latest-section">
+    <div class="container-fluid">
+      <h1>Latest Posts</h1>
+      <div class="hot-news-grid">
+        {% for news in latest_posts %}
+          <a href="{% url 'news:read_news' news.id %}" class="hot-news__item" style="background-image: url('{{ news.image_or_placeholder }}');">
+            <h3>{{ news.title|truncatewords:4 }}</h3>
+            <span>{{ news.created_at|date:'d.m.Y' }}</span>
+          </a>
+        {% empty %}
+          <p>No recent posts.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="container-fluid">
+      <br />
+      <div class="hot-news-grid">
+        {% for news in random_posts %}
+          <a href="{% url 'news:read_news' news.id %}" class="hot-news__item" style="background-image: url('{{ news.image_or_placeholder }}');">
+            <h3>{{ news.title|truncatewords:4 }}</h3>
+            <span>{{ news.created_at|date:'d.m.Y' }}</span>
+          </a>
+        {% empty %}
+          <p>No random posts.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="hot-news" style="background: none; padding-top:0;"></section>
+
+  <section class="main-block">
+    <div class="container-fluid">
+      <div class="news-block">
+        <h4>All posts</h4>
+        <ul class="all-posts-list">
+          {% for article in all_posts %}
+            <div class="all-post-item">
+              <div class="post-thumb">
+                <a href="{% url 'news:read_news' article.id %}"><img src="{{ article.image_or_placeholder }}" alt="{{ article.title }}" class="post-img_all" /></a>
+                <a class="post-body" href="{% url 'news:read_news' article.id %}"><h3>{{ article.title }}</h3>
+                <p class="post-content_all">{{ article.content|truncatewords:150 }}</p></a>
+                <p class="post-date">{{ article.created_at|date:'d.m.Y' }}</p>
+            
+                
+                
+                
+              </div>
+            
+              <div class="post-date">
+                
+              </div>
+            </div>
+          {% empty %}
+            <li>No posts yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <aside class="adv-block">
+        <h3>Advertising</h3>
+        {% for ad in adverts %}
+          <div class="adv-block-data">
+            <div class="adv-block__content">
+              {% if ad.link %}
+                <a href="{{ ad.link }}"><img src="{{ ad.image_or_placeholder }}" alt="Ad" /></a>
+              {% else %}
+                <img src="{{ ad.image_or_placeholder }}" alt="Ad" />
+              {% endif %}
+            </div>
+          </div>
+        {% empty %}
+          <p>No adverts.</p>
+        {% endfor %}
+      </aside>
+    </div>
+  </section>
+{% endblock %}

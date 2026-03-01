@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}News by Category - QAZNEWS{% endblock %}
+
+{% block content %}
+    <section class="main-block">
+        <div class="container-fluid">
+            <div class="news-block">
+                <h4>
+                    {% if selected_category %}
+                        {{ selected_category.name }} news
+                    {% else %}
+                        All Categories
+                    {% endif %}
+                </h4>
+                {% for article in news %}
+                    <div class="news-block__card">
+                        <img class="news-block__img" src="{{ article.image_or_placeholder }}" alt="News Image" width="275" height="240"> 
+                        <div class="news-block__content">
+                            <h3>{{ article.title|truncatewords:5 }} ...</h3>
+                            <span>{{ article.created_at|date:"d.m.Y" }}</span>
+                            <a href="{% url 'news:news_by_category' article.category.id %}">#{{ article.category.name }}</a>
+                            <p>{{ article.content|truncatewords:10 }}</p>
+                            <a href="{% url 'news:read_news' article.id %}" class="uppercase">Read</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No news available in this category.</p>
+                {% endfor %}
+            </div>
+
+            <aside class="adv-block">
+                <h3>Categories</h3>
+                {% for category in categories %}
+                    <div class="adv-block-data">
+                        <div class="adv-block__content">
+                            <a href="{% url 'news:news_by_category' category.id %}">
+                                {{ category.name }}
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </aside>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results - QAZNEWS{% endblock %}
+
+{% block content %}
+    <section class="main-block">
+        <div class="container-fluid">
+            <div class="news-block">
+                <h4>Search Results for "{{ query }}"</h4>
+                {% if news.object_list %}
+                    {% for article in news %}
+                        <div class="news-block__card">
+                            <img class="news-block__img" src="{{ article.image_or_placeholder }}" alt="News Image" width="275" height="240"> 
+                            <div class="news-block__content">
+                                <h3>{{ article.title|truncatewords:5 }} ...</h3>
+                                <span>{{ article.created_at|date:"d.m.Y" }}</span>
+                                <a href="{% url 'news:news_by_category' article.category.id %}">#{{ article.category.name }}</a>
+                                <p>{{ article.content|truncatewords:10 }}</p>
+                                <a href="{% url 'news:read_news' article.id %}" class="uppercase">Read</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    {% if page_obj.has_other_pages %}
+                        <nav class="pagination">
+                            <span class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                            {% if page_obj.has_previous %}
+                                <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Previous</a>
+                            {% endif %}
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if num == page_obj.number %}
+                                    <span class="current">{{ num }}</span>
+                                {% else %}
+                                    <a href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+                                {% endif %}
+                            {% endfor %}
+                            {% if page_obj.has_next %}
+                                <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Next</a>
+                            {% endif %}
+                        </nav>
+                    {% endif %}
+                {% else %}
+                    <p>Ничего не найдено по запросу "{{ query }}"</p>
+                {% endif %}
+            </div>
+
+            <aside class="adv-block">
+                <h3>Advertising</h3>
+                {% for ad in adverts %}
+                <div class="adv-block-data">
+                    <div class="adv-block__content">
+                        {% if ad.link %}
+                            <a href="{{ ad.link }}"><img src="{{ ad.image_or_placeholder }}" alt="Ad"></a>
+                        {% else %}
+                            <img src="{{ ad.image_or_placeholder }}" alt="Ad">
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                    <p>No adverts.</p>
+                {% endfor %}
+            </aside>
+        </div>
+    </section>
+{% endblock %}

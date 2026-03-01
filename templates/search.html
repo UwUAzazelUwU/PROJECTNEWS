@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Search - QAZNEWS{% endblock %}
+
+{% block content %}
+    <section class="main-block">
+        <div class="container-fluid">
+            <div class="news-block">
+                <h4>Search</h4>
+                <form action="{% url 'news:search' %}" method="get">
+                    <label for="search-input">Enter news title or description</label>
+                    <input type="text" id="search-input" name="q" placeholder="Title or Description" required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <aside class="adv-block">
+                <h3>Advertising</h3>
+                {% for ad in adverts %}
+                <div class="adv-block-data">
+                    <div class="adv-block__content">
+                        {% if ad.link %}
+                            <a href="{{ ad.link }}"><img src="{{ ad.image_or_placeholder }}" alt="Ad"></a>
+                        {% else %}
+                            <img src="{{ ad.image_or_placeholder }}" alt="Ad">
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                    <p>No adverts.</p>
+                {% endfor %}
+            </aside>
+        </div>
+    </section>
+{% endblock %}
